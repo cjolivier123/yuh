@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitch Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #9147ff;
+            --secondary: #772ce8;
+            --dark: #0e0e10;
+            --light: #efeff1;
+            --glass: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(24, 24, 27, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px var(--primary); }
+            50% { text-shadow: 0 0 20px var(--primary), 0 0 30px var(--secondary); }
+            100% { text-shadow: 0 0 10px var(--primary); }
+        }
+
+        .glow-text {
+            font-weight: 600;
+            font-size: 1.2rem;
+            animation: glow 2s infinite;
+            color: var(--light);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 2rem;
+            padding-bottom: 8rem;
+            position: relative;
+        }
+
+        .glass-nav {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            height: 40px;
+        }
+
+        .powered-by {
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .contact-btn {
+            background: var(--glass);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-content {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            margin-top: -6rem;
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .badge {
+            background: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .card-price {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .unit {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .card-features ul {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .card-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .min-order {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1.5rem;
+        }
+
+        .order-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .order-btn:hover {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .glass-nav {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="glass-nav">
+            <div class="logo">
+                <img src="https://cdn.icon-icons.com/icons2/2699/PNG/512/twitch_logo_icon_170383.png" alt="Twitch" class="logo-img">
+                <span class="glow-text">Fastly™</span>
+            </div>
+            <button class="contact-btn">Contact Support</button>
+        </div>
+
+        <div class="powered-by">
+            Powered By Aruria.Space™
+        </div>
+        
+        <div class="hero-content">
+            <h1>Premium Twitch Growth Services</h1>
+            <p>Instant Delivery • 24/7 Support • Quality Guaranteed</p>
+        </div>
+    </div>
+
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="card-header">
+                <span class="badge">MOST POPULAR</span>
+                <h2>💠 Twitch Followers</h2>
+            </div>
+            <div class="card-price">
+                <span class="price">$0.75</span>
+                <span class="unit">/service</span>
+            </div>
+            <div class="card-features">
+                <ul>
+                    <li>✨ 700x Premium Followers</li>
+                    <li>🛡️ No Drop Protection</li>
+                    <li>⚡ Instant Start</li>
+                    <li>✅ Safe & Secure</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <p class="min-order">Minimum Order: $4.00</p>
+                <button class="order-btn">Order Now</button>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <div class="card-header">
+                <span class="badge">TRENDING</span>
+                <h2>⭐ Twitch Clip Views</h2>
+            </div>
+            <div class="card-price">
+                <span class="price">$0.82</span>
+                <span class="unit">/service</span>
+            </div>
+            <div class="card-features">
+                <ul>
+                    <li>👁️ 600x High-Quality Views</li>
+                    <li>🚀 Best & Fast Delivery</li>
+                    <li>📈 Real Engagement</li>
+                    <li>🔒 100% Safe Process</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <p class="min-order">Minimum Order: $4.00</p>
+                <button class="order-btn">Order Now</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
